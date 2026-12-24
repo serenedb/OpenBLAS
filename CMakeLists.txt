@@ -286,6 +286,7 @@ endif()
 # add objects to the openblas lib
 if(NOT NO_LAPACK)
   add_library(LAPACK_OVERRIDES OBJECT ${LA_SOURCES})
+  target_include_directories(LAPACK_OVERRIDES PRIVATE ${PROJECT_SOURCE_DIR})
   if (USE_OPENMP AND (NOT NOFORTRAN))
     # Disable OpenMP for LAPACK Fortran codes on Windows.
     if(NOT ${CMAKE_SYSTEM_NAME} STREQUAL "Windows")
